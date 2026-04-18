@@ -1,0 +1,24 @@
+{
+  "name": "components",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./index.js",
+  "peerDependencies": {
+    "@heroui/react": "*",
+    "framer-motion": "*",
+    "heroui-native": "*",
+    "i18next": "*",
+    "react": "*",
+    "react-dom": "*",
+    "react-i18next": "*",
+    "react-native": "*",
+    "react-redux": "*"
+  },
+  "peerDependenciesMeta": {
+    "@heroui/react": { "optional": true },
+    "framer-motion": { "optional": true },
+    "heroui-native": { "optional": true },
+    "react-dom": { "optional": true },
+    "react-native": { "optional": true }
+  }
+}

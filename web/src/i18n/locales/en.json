@@ -1,0 +1,34 @@
+{
+  "title": "Grabbo",
+  "nav": {
+    "home": "Home",
+    "about": "About"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signingIn": "Signing in…",
+    "email": "Email",
+    "password": "Password"
+  },
+  "home": {
+    "favorites": "Favorites",
+    "noFavorites": "No favorites yet. Click a button above!",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites"
+  },
+  "search": {
+    "placeholder": "Search pokemon...",
+    "button": "Search",
+    "notFound": "Pokemon not found",
+    "validation": {
+      "required": "Enter a pokemon name",
+      "tooLong": "Name is too long",
+      "invalidChars": "Only letters and hyphens allowed"
+    }
+  },
+  "about": {
+    "title": "About",
+    "description": "This is a React template with Vite, Redux Toolkit, React Hook Form, Zod, and Tailwind CSS."
+  }
+}

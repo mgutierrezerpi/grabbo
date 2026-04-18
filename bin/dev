@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+if ! command -v overmind > /dev/null; then
+  echo "overmind not found. Install with: brew install overmind" >&2
+  exit 1
+fi
+
+exec overmind start -f Procfile.dev

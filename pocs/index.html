@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grabbo — Design System POCs</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0; background: #0f172a; color: #e2e8f0; min-height: 100vh;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font-size: 48px; margin: 0 0 8px; font-weight: 900; letter-spacing: -0.02em; }
+    .sub { color: #94a3b8; font-size: 18px; margin-bottom: 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    a.card {
+      display: block; padding: 24px; border-radius: 14px; background: #1e293b;
+      color: inherit; text-decoration: none; border: 1px solid #334155;
+      transition: transform .15s, border-color .15s, background .15s;
+      position: relative;
+    }
+    a.card:hover { transform: translateY(-2px); border-color: #f59e0b; background: #243149; }
+    .num { font-size: 12px; color: #94a3b8; letter-spacing: .1em; }
+    h3 { margin: 6px 0 8px; font-size: 22px; }
+    p { margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.5; }
+    .pros { margin-top: 12px; font-size: 12px; color: #94a3b8; }
+    .pros b { color: #fde68a; }
+    .pick {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: #f59e0b; color: #0f172a; font-size: 11px;
+      font-weight: 800; letter-spacing: .05em; margin-left: 8px;
+      vertical-align: middle;
+    }
+    .rec {
+      margin-top: 48px; padding: 24px; background: #1e293b; border-radius: 14px;
+      border: 1px solid #334155;
+    }
+    .rec h2 { margin: 0 0 12px; font-size: 22px; }
+    .rec p { margin-bottom: 8px; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Grabbo design system POCs</h1>
+    <p class="sub">Same meal-deal page, four different free design systems. Open any card to compare.</p>
+
+    <div class="grid">
+      <a class="card" href="02-tailwind-daisyui/index.html">
+        <div class="num">02</div>
+        <h3>Tailwind + DaisyUI <span class="pick">PICK</span></h3>
+        <p>Utility-first CSS plus a free component layer. Branded, modern, easy to push toward a Greggs/Pret aesthetic.</p>
+        <div class="pros"><b>Best for:</b> custom branding, fast iteration, a consumer-food look.</div>
+      </a>
+
+      <a class="card" href="05-flyonui/index.html">
+        <div class="num">05</div>
+        <h3>FlyonUI</h3>
+        <p>Tailwind + DaisyUI base with richer component blocks (e-commerce, dashboards) and built-in JS interactions.</p>
+        <div class="pros"><b>Best for:</b> DaisyUI ergonomics + fancier blocks. Officially needs a build step.</div>
+      </a>
+
+      <a class="card" href="01-mui/index.html">
+        <div class="num">01</div>
+        <h3>Material UI (MUI)</h3>
+        <p>Google Material Design. Polished, comprehensive React components out of the box.</p>
+        <div class="pros"><b>Best for:</b> teams that want batteries-included; feels more enterprise/Android.</div>
+      </a>
+
+      <a class="card" href="03-antd/index.html">
+        <div class="num">03</div>
+        <h3>Ant Design</h3>
+        <p>Mature component set with strong defaults. Dense, slightly more B2B by default.</p>
+        <div class="pros"><b>Best for:</b> back-office / dashboard; less ideal for a punchy consumer brand.</div>
+      </a>
+
+      <a class="card" href="04-bootstrap/index.html">
+        <div class="num">04</div>
+        <h3>React-Bootstrap</h3>
+        <p>Classic Bootstrap with React bindings. Reliable but visually generic without heavy customisation.</p>
+        <div class="pros"><b>Best for:</b> shipping fast when brand isn't a priority.</div>
+      </a>
+    </div>
+
+    <div class="rec">
+      <h2>Recommendation</h2>
+      <p><b>Tailwind + DaisyUI</b> for the consumer app. Greggs, Pret and similar brands lean on bespoke type, big imagery and a strong brand colour — Tailwind lets you reach that without fighting a component library, and DaisyUI gives you sensible defaults (cards, badges, buttons, modals) for free.</p>
+      <p>If you later want fully custom React primitives (still free), graduate to <b>shadcn/ui</b> on top of Tailwind — it requires a build step (Vite/Next), so it's not in this POC set, but it's the natural next step.</p>
+      <p>MUI is a strong runner-up if you want a fuller out-of-the-box component set and care less about a unique brand feel.</p>
+    </div>
+  </div>
+</body>
+</html>
