@@ -9,7 +9,14 @@
     "signOut": "Cerrar sesión",
     "signingIn": "Iniciando sesión…",
     "email": "Correo",
-    "password": "Contraseña"
+    "code": "Código de 6 dígitos",
+    "requestCode": "Enviarme un código",
+    "sendingCode": "Enviando…",
+    "verifyCode": "Verificar código",
+    "verifyingCode": "Verificando…",
+    "codeSent": "Te enviamos un código a {{email}}. Revisa tu correo.",
+    "useDifferentEmail": "Usar otro correo",
+    "signInSubtitle": "Escribe tu correo y te enviamos un código para entrar"
   },
   "home": {
     "favorites": "Favoritos",

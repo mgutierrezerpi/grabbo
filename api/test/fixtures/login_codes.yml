@@ -1,0 +1,21 @@
+active:
+  user: user
+  code: "123456"
+  expires_at: <%= 15.minutes.from_now.to_fs(:db) %>
+  created_at: <%= Time.current.to_fs(:db) %>
+  updated_at: <%= Time.current.to_fs(:db) %>
+
+expired:
+  user: user
+  code: "999999"
+  expires_at: <%= 1.minute.ago.to_fs(:db) %>
+  created_at: <%= 30.minutes.ago.to_fs(:db) %>
+  updated_at: <%= 30.minutes.ago.to_fs(:db) %>
+
+consumed:
+  user: user
+  code: "111111"
+  expires_at: <%= 15.minutes.from_now.to_fs(:db) %>
+  consumed_at: <%= 1.minute.ago.to_fs(:db) %>
+  created_at: <%= 5.minutes.ago.to_fs(:db) %>
+  updated_at: <%= 1.minute.ago.to_fs(:db) %>

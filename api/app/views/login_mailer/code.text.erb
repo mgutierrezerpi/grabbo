@@ -1,0 +1,7 @@
+Hola <%= @user.name.presence || @user.email %>,
+
+Tu código de acceso es: <%= @code %>
+
+El código expira en <%= @expires_in %> minutos. Si no lo solicitaste, puedes ignorar este mensaje.
+
+— Grabbo

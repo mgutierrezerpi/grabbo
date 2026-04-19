@@ -5,44 +5,18 @@ info:
   version: 1.0.0
   description: Grabbo JSON:API for the React web client.
 paths:
-  "/users":
+  "/login_codes":
     parameters: []
     post:
-      summary: Sign up a new user
+      summary: Request a one-time login code by email
       parameters: []
       tags:
       - Auth
       responses:
-        '201':
-          description: user created, JWT returned in Authorization header
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      id:
-                        type: string
-                      type:
-                        type: string
-                        example: user
-                      attributes:
-                        type: object
-                        properties:
-                          email:
-                            type: string
-                            example: user@example.com
-                          name:
-                            type: string
-                            nullable: true
-                            example: Test User
-                          created_at:
-                            type: string
-                            format: date-time
+        '202':
+          description: code dispatched (always returns 202 for valid emails)
         '422':
-          description: validation errors
+          description: invalid email
           content:
             application/json:
               schema:
@@ -69,21 +43,17 @@ paths:
                   type: object
                   required:
                   - email
-                  - password
                   properties:
                     email:
                       type: string
-                      example: new@example.com
-                    password:
-                      type: string
-                      example: password123
+                      example: user@example.com
                     name:
                       type: string
-                      example: New User
+                      example: Optional name for new accounts
   "/sessions":
     parameters: []
     post:
-      summary: Log in and receive a JWT
+      summary: Verify a login code and receive a JWT
       parameters: []
       tags:
       - Auth
@@ -117,7 +87,7 @@ paths:
                             type: string
                             format: date-time
         '401':
-          description: invalid credentials
+          description: invalid or expired code
           content:
             application/json:
               schema:
@@ -144,14 +114,14 @@ paths:
                   type: object
                   required:
                   - email
-                  - password
+                  - code
                   properties:
                     email:
                       type: string
                       example: user@example.com
-                    password:
+                    code:
                       type: string
-                      example: password123
+                      example: '123456'
     delete:
       summary: Log out and revoke the current JWT
       parameters:

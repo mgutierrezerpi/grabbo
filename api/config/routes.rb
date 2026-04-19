@@ -9,26 +9,25 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   as :user do
-    post   "/api/v1/sessions", to: "api/v1/sessions#create"
-    delete "/api/v1/sessions", to: "api/v1/sessions#destroy"
+    post   "/api/v1/login_codes", to: "api/v1/login_codes#create"
+    post   "/api/v1/sessions",    to: "api/v1/sessions#create"
+    delete "/api/v1/sessions",    to: "api/v1/sessions#destroy"
   end
 
   namespace :api do
     get "docs/openapi.yaml", to: "docs#openapi"
 
     namespace :v1 do
-      post "users", to: "users#create"
-
       get   "me", to: "users#show"
       patch "me", to: "users#update"
     end
   end
 
-  # SPA fallback — serve the vite-built index.html for every non-API, non-admin
-  # path so React Router can handle client-side routes.
-  root "spa#index"
-  get "*path", to: "spa#index",
-    constraints: ->(req) {
-      !req.path.start_with?("/api", "/admin", "/up", "/rails", "/assets")
-    }
+  # Public server-rendered landing page. No auth required.
+  root "landing#index"
+
+  # SPA shell — React Router handles all nested client-side routes. Mounted
+  # strictly under /app so it never shadows landing / API / admin paths.
+  get "/app", to: "spa#index"
+  get "/app/*path", to: "spa#index"
 end

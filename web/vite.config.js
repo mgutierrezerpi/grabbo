@@ -44,9 +44,12 @@ export default defineConfig({
       allow: ['..'],
     },
   },
+  // Asset URLs and history basename live under /app so the Rails landing at /
+  // doesn't collide with the SPA shell. Matches router/index.jsx basename.
+  base: '/app/',
   build: {
-    outDir: '../api/public',
-    emptyOutDir: false,
+    outDir: '../api/public/app',
+    emptyOutDir: true,
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {

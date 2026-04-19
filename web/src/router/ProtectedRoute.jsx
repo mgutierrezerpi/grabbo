@@ -7,7 +7,7 @@ import { ROUTES } from '@/router/routes'
 export default function ProtectedRoute() {
   const isAuthenticated = useSelector(selectIsAuthenticated)
   if (!isAuthenticated) {
-    return <Navigate to={ROUTES.LOGIN} replace />
+    return <Navigate to={ROUTES.AUTH} replace />
   }
   return <Outlet />
 }

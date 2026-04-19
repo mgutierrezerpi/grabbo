@@ -3,7 +3,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 import { selectToken, setCredentials, logout } from '@/store/slices/authSlice'
 
 // Rails devise-jwt returns the minted JWT in the `Authorization: Bearer …`
-// response header on login/signup; clients must echo it back on subsequent
+// response header on login; clients must echo it back on subsequent
 // requests. This base query attaches the stored token to every call.
 const baseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_API_URL,
@@ -17,7 +17,7 @@ const baseQuery = fetchBaseQuery({
 })
 
 // Wraps the base query so we can pull the freshly minted JWT out of the
-// Authorization response header for dispatches that mint one (login/signup).
+// Authorization response header for dispatches that mint one (verifyCode).
 const baseQueryWithToken = async (args, api, extraOptions) => {
   const result = await baseQuery(args, api, extraOptions)
   if (result.meta?.response) {
@@ -37,18 +37,18 @@ export const authApi = createApi({
   reducerPath: 'authApi',
   baseQuery: baseQueryWithToken,
   endpoints: (builder) => ({
-    login: builder.mutation({
-      query: (credentials) => ({
-        url: 'sessions',
+    requestCode: builder.mutation({
+      query: ({ email, name }) => ({
+        url: 'login_codes',
         method: 'POST',
-        body: { user: credentials },
+        body: { user: { email, name } },
       }),
     }),
-    signup: builder.mutation({
-      query: (attrs) => ({
-        url: 'users',
+    verifyCode: builder.mutation({
+      query: ({ email, code }) => ({
+        url: 'sessions',
         method: 'POST',
-        body: { user: attrs },
+        body: { user: { email, code } },
       }),
     }),
     logout: builder.mutation({
@@ -58,7 +58,7 @@ export const authApi = createApi({
           await queryFulfilled
         } catch {
           // We still want to drop local credentials when the server rejects —
-          // a stale/revoked JWT should land the user back at /login either way.
+          // a stale/revoked JWT should land the user back at /auth either way.
         }
         dispatch(logout())
       },
@@ -74,8 +74,8 @@ export const authApi = createApi({
 })
 
 export const {
-  useLoginMutation,
-  useSignupMutation,
+  useRequestCodeMutation,
+  useVerifyCodeMutation,
   useLogoutMutation,
   useMeQuery,
 } = authApi

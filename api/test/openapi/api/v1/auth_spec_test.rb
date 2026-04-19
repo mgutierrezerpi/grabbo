@@ -31,8 +31,8 @@ class Api::V1::AuthSpecTest < Miniswag::TestCase
     }
   }.freeze
 
-  path "/users" do
-    post "Sign up a new user" do
+  path "/login_codes" do
+    post "Request a one-time login code by email" do
       tags "Auth"
       consumes "application/json"
       produces "application/json"
@@ -40,32 +40,30 @@ class Api::V1::AuthSpecTest < Miniswag::TestCase
       parameter name: :body, in: :body, schema: {
         type: :object, required: %w[user], properties: {
           user: {
-            type: :object, required: %w[email password],
+            type: :object, required: %w[email],
             properties: {
-              email:    { type: :string, example: "new@example.com" },
-              password: { type: :string, example: "password123" },
-              name:     { type: :string, example: "New User" }
+              email: { type: :string, example: "user@example.com" },
+              name:  { type: :string, example: "Optional name for new accounts" }
             }
           }
         }
       }
 
-      response 201, "user created, JWT returned in Authorization header" do
-        schema USER_DATA
-        params { { body: { user: { email: "spec-new@example.com", password: "password123", name: "Spec New" } } } }
+      response 202, "code dispatched (always returns 202 for valid emails)" do
+        params { { body: { user: { email: "spec@example.com", name: "Spec User" } } } }
         run_test!
       end
 
-      response 422, "validation errors" do
+      response 422, "invalid email" do
         schema ERROR_SCHEMA
-        params { { body: { user: { email: "", password: "x" } } } }
+        params { { body: { user: { email: "" } } } }
         run_test!
       end
     end
   end
 
   path "/sessions" do
-    post "Log in and receive a JWT" do
+    post "Verify a login code and receive a JWT" do
       tags "Auth"
       consumes "application/json"
       produces "application/json"
@@ -73,10 +71,10 @@ class Api::V1::AuthSpecTest < Miniswag::TestCase
       parameter name: :body, in: :body, schema: {
         type: :object, required: %w[user], properties: {
           user: {
-            type: :object, required: %w[email password],
+            type: :object, required: %w[email code],
             properties: {
-              email:    { type: :string, example: "user@example.com" },
-              password: { type: :string, example: "password123" }
+              email: { type: :string, example: "user@example.com" },
+              code:  { type: :string, example: "123456" }
             }
           }
         }
@@ -84,13 +82,13 @@ class Api::V1::AuthSpecTest < Miniswag::TestCase
 
       response 200, "signed in — JWT in Authorization header" do
         schema USER_DATA
-        params { { body: { user: { email: "user@example.com", password: "password123" } } } }
+        params { { body: { user: { email: "user@example.com", code: "123456" } } } }
         run_test!
       end
 
-      response 401, "invalid credentials" do
+      response 401, "invalid or expired code" do
         schema ERROR_SCHEMA
-        params { { body: { user: { email: "user@example.com", password: "wrong" } } } }
+        params { { body: { user: { email: "user@example.com", code: "000000" } } } }
         run_test!
       end
     end
@@ -103,8 +101,9 @@ class Api::V1::AuthSpecTest < Miniswag::TestCase
 
       response 204, "logged out" do
         params do
+          code = LoginCode.issue!(user: User.find_by(email: "user@example.com"))
           post "/api/v1/sessions",
-               params: { user: { email: "user@example.com", password: "password123" } }.to_json,
+               params: { user: { email: "user@example.com", code: code.code } }.to_json,
                headers: { "Content-Type" => "application/json" }
           { "Authorization": response.headers["Authorization"] }
         end
@@ -123,8 +122,9 @@ class Api::V1::AuthSpecTest < Miniswag::TestCase
       response 200, "current user" do
         schema USER_DATA
         params do
+          code = LoginCode.issue!(user: User.find_by(email: "user@example.com"))
           post "/api/v1/sessions",
-               params: { user: { email: "user@example.com", password: "password123" } }.to_json,
+               params: { user: { email: "user@example.com", code: code.code } }.to_json,
                headers: { "Content-Type" => "application/json" }
           { "Authorization": response.headers["Authorization"] }
         end
@@ -158,8 +158,9 @@ class Api::V1::AuthSpecTest < Miniswag::TestCase
       response 200, "profile updated" do
         schema USER_DATA
         params do
+          code = LoginCode.issue!(user: User.find_by(email: "user@example.com"))
           post "/api/v1/sessions",
-               params: { user: { email: "user@example.com", password: "password123" } }.to_json,
+               params: { user: { email: "user@example.com", code: code.code } }.to_json,
                headers: { "Content-Type" => "application/json" }
           { "Authorization": response.headers["Authorization"],
             body: { user: { name: "Spec Updated" } } }

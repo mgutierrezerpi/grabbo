@@ -1,0 +1,241 @@
+<%# Grabbo — simplified SSR landing %>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="/" class="logo" aria-label="Grabbo">
+      <span class="logo__mark">
+        <%= render "icons", name: :logo_mark, size: 52 %>
+      </span>
+      <span class="logo__word">grabbo</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#menu">MENÚ <span class="caret" aria-hidden="true">▾</span></a>
+      <a href="#tiendas">ENCONTRAR TIENDA</a>
+      <div class="nav__group">
+        <button type="button" class="nav__group-btn" aria-haspopup="true" aria-expanded="false">
+          MÁS <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="nav__menu" role="menu">
+          <a href="#como-usar" role="menuitem">CÓMO FUNCIONA</a>
+          <a href="#suscripcion" role="menuitem">SUSCRIPCIÓN</a>
+          <a href="#app" role="menuitem">LA APP</a>
+          <a href="#novedades" role="menuitem">NOVEDADES</a>
+        </div>
+      </div>
+      <a href="/app/auth">ENTRAR</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero__rays" aria-hidden="true"></div>
+  <div class="hero__sparkles" aria-hidden="true">
+    <span style="top:12%; left:8%"></span>
+    <span style="top:22%; left:42%"></span>
+    <span style="top:70%; left:18%"></span>
+    <span style="top:80%; left:52%"></span>
+    <span style="top:30%; left:92%"></span>
+    <span style="top:58%; left:88%"></span>
+  </div>
+  <div class="container hero__grid">
+    <div class="hero__card">
+      <h1>Ahorra cada día con Grabbo</h1>
+      <p>
+        Suscríbete por $1 al mes y accede a precios con descuento en miles de tiendas.
+        Tu primer mes es gratis, cancela cuando quieras.
+      </p>
+      <div class="hero__cta">
+        <a href="/app/auth?signup=1" class="btn btn--orange">Empieza tu mes gratis</a>
+        <a href="#como-usar" class="btn btn--navy">Cómo funciona</a>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__phone">
+        <span class="hero__phone-notch"></span>
+        <div class="hero__phone-screen">
+          <div class="hero__phone-nav">
+            <span class="hero__phone-mark"><%= render "icons", name: :logo_mark, size: 18 %></span>
+            <span>grabbo</span>
+          </div>
+          <div class="hero__phone-card">
+            <span class="hero__phone-card-kicker">AHORRASTE HOY</span>
+            <span class="hero__phone-card-amount">$4.99</span>
+            <span class="hero__phone-card-note">en tu comida del día</span>
+          </div>
+          <div class="hero__phone-headline">
+            <span>DESCUENTO</span>
+            <span>APLICADO</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__pass" aria-hidden="true">
+        <span class="hero__pass-eyebrow">MENÚ DEL DÍA</span>
+        <span class="hero__pass-title">$3.99</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="welcome">
+  <div class="container">
+    <p>
+      Bienvenido a Grabbo. Aquí puedes explorar nuestro menú con todo desde desayunos hasta
+      comidas calientes, encontrar la tienda más cercana, descargar la app para escanear y ahorrar,
+      o leer las últimas novedades.
+    </p>
+  </div>
+</section>
+
+<section class="cats" id="menu">
+  <div class="container">
+    <div class="big-head">
+      <h2>
+        <span>Nuestro menú</span>
+        <span class="hollow">Echa un vistazo</span>
+      </h2>
+    </div>
+
+    <div class="cats__grid">
+      <% @categories.each do |cat| %>
+        <a href="/app?categoria=<%= cat[:icon] %>" class="cat">
+          <span class="cat__tile"><%= render "icons", name: cat[:icon], size: 96 %></span>
+          <span class="cat__name"><%= cat[:name] %></span>
+        </a>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="como-usar">
+  <div class="container">
+    <div class="big-head">
+      <h2>
+        <span>Pide desde Grabbo</span>
+        <span class="hollow">paga menos siempre</span>
+      </h2>
+    </div>
+
+    <div class="order__grid">
+      <article class="order-card">
+        <h3>ESCANEA EN TIENDA</h3>
+        <div class="order-card__img order-card__img--a">
+          <%= render "icons", name: :qr, size: 160 %>
+        </div>
+        <p>Abre Grabbo, muestra tu QR en el mostrador y el precio con descuento se aplica al instante — sin trámites, sin cupones.</p>
+      </article>
+
+      <article class="order-card">
+        <h3>ENCUENTRA UNA TIENDA</h3>
+        <div class="order-card__img order-card__img--b">
+          <%= render "icons", name: :map_pin, size: 160 %>
+        </div>
+        <p>Miles de tiendas aliadas en todo el país. Busca la más cercana y revisa sus ofertas antes de salir.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="novedades">
+  <div class="container">
+    <div class="big-head">
+      <h2>
+        <span>Novedades</span>
+        <span class="hollow">últimas actualizaciones</span>
+      </h2>
+    </div>
+
+    <div class="news__grid">
+      <% @news.each do |item| %>
+        <article class="news-card">
+          <a href="#" class="news-card__img news-card__img--<%= item[:kind] %>" aria-label="<%= item[:title] %>"></a>
+          <h3 class="news-card__title"><%= item[:title] %></h3>
+          <div class="news-card__meta">
+            <span><%= render "icons", name: :calendar, size: 14 %> <%= item[:meta] %></span>
+            <span><%= render "icons", name: :clock, size: 14 %> 3 min</span>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter__card">
+      <h2>Aprovecha Grabbo al máximo</h2>
+      <p>
+        ¿Quieres novedades exclusivas, ofertas y los últimos lanzamientos directo a tu correo?
+        Deja tu email y trato hecho. Hasta te mandamos Grabbo gratis de vez en cuando.
+      </p>
+      <p class="newsletter__fine">
+        Conoce cómo cuidamos y usamos tus datos en nuestra <a href="/privacidad">Política de privacidad</a>.
+      </p>
+      <form action="/newsletter" method="post">
+        <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+        <input type="email" name="email" placeholder="Introduce tu email" required>
+        <button type="submit" class="btn btn--navy">Continuar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__feed">
+      <svg class="footer__arc" viewBox="0 0 900 200" aria-hidden="true">
+        <defs>
+          <path id="feed-arc" d="M 60 170 Q 450 -40 840 170"/>
+        </defs>
+        <text class="footer__arc-shadow">
+          <textPath href="#feed-arc" startOffset="50%" text-anchor="middle">SÍGUENOS</textPath>
+        </text>
+        <text class="footer__arc-text">
+          <textPath href="#feed-arc" startOffset="50%" text-anchor="middle">SÍGUENOS</textPath>
+        </text>
+      </svg>
+      <h2 class="sr-only">Síguenos en redes</h2>
+      <p class="footer__sub">ENCUENTRA A GRABBO</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook"><%= render "icons", name: :facebook, size: 22 %></a>
+        <a href="#" aria-label="Instagram"><%= render "icons", name: :instagram, size: 22 %></a>
+        <a href="#" aria-label="X"><%= render "icons", name: :x, size: 20 %></a>
+        <a href="#" aria-label="TikTok"><%= render "icons", name: :tiktok, size: 22 %></a>
+      </div>
+      <div class="footer__accent" aria-hidden="true">
+        <span class="footer__accent-mark">
+          <%= render "icons", name: :logo_mark, size: 64 %>
+        </span>
+        <span class="footer__accent-word">grabbo</span>
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      <ul>
+        <li><a href="/nosotros">SOBRE NOSOTROS</a></li>
+        <li><a href="/contacto">CONTÁCTANOS</a></li>
+        <li><a href="/privacidad">POLÍTICA DE PRIVACIDAD</a></li>
+      </ul>
+      <ul>
+        <li><a href="/cookies">POLÍTICA DE COOKIES</a></li>
+        <li><a href="/terminos">TÉRMINOS Y CONDICIONES</a></li>
+        <li><a href="/preferencias">PREFERENCIAS DE COOKIES</a></li>
+      </ul>
+      <ul>
+        <li><a href="/partners">ALÍA TU TIENDA</a></li>
+        <li><a href="/trabajos">TRABAJA CON NOSOTROS</a></li>
+        <li><a href="/corporate">CORPORATIVO</a></li>
+      </ul>
+      <ul>
+        <li><a href="/ayuda">PREGUNTAS FRECUENTES</a></li>
+        <li><a href="/centro-de-ayuda">CENTRO DE AYUDA</a></li>
+        <li><a href="/promociones">PROMOCIONES Y OFERTAS</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__copyright">
+      Copyright © 2026 – <%= Time.current.year %> Grabbo Inc.
+    </div>
+  </div>
+</footer>

@@ -11,51 +11,63 @@ class AuthTest < ActionDispatch::IntegrationTest
     patch path, params: body.to_json, headers: JSON_HEADERS.merge(extra_headers)
   end
 
-  test "POST /users creates a user, signs them in, and returns a JWT" do
-    assert_difference -> { User.count }, 1 do
-      json_post "/api/v1/users",
-                user: { email: "new@example.com", password: "password123", name: "New User" }
+  test "POST /login_codes issues a code for an existing user" do
+    assert_difference -> { LoginCode.count }, 1 do
+      assert_enqueued_emails 1 do
+        json_post "/api/v1/login_codes", user: { email: "user@example.com" }
+      end
     end
-    assert_response :created
-    assert_schema_conform(201)
-    assert response.headers["Authorization"].to_s.start_with?("Bearer ")
-    body = JSON.parse(response.body)
-    assert_equal "new@example.com", body.dig("data", "attributes", "email")
-    assert_equal "New User", body.dig("data", "attributes", "name")
+    assert_response :accepted
+    assert_schema_conform(202)
   end
 
-  test "POST /users returns validation errors when invalid" do
-    json_post "/api/v1/users", user: { email: "", password: "short" }
+  test "POST /login_codes creates a passwordless user when none exists" do
+    assert_difference -> { User.count }, 1 do
+      assert_difference -> { LoginCode.count }, 1 do
+        json_post "/api/v1/login_codes", user: { email: "newcomer@example.com", name: "Newcomer" }
+      end
+    end
+    assert_response :accepted
+    assert_equal "Newcomer", User.find_by(email: "newcomer@example.com").name
+  end
+
+  test "POST /login_codes rejects invalid email" do
+    json_post "/api/v1/login_codes", user: { email: "not-an-email" }
     assert_response :unprocessable_entity
     assert_schema_conform(422)
-    body = JSON.parse(response.body)
-    assert body["errors"].any? { |e| e["source"]["pointer"] == "/data/attributes/email" }
   end
 
-  test "POST /users rejects missing user param" do
-    json_post "/api/v1/users", {}
+  test "POST /login_codes rejects missing user param" do
+    json_post "/api/v1/login_codes", {}
     assert_response :bad_request
     body = JSON.parse(response.body)
     assert_equal "Missing Parameter", body.dig("errors", 0, "title")
   end
 
-  test "login mints a JWT on valid credentials" do
-    json_post "/api/v1/sessions", user: { email: "user@example.com", password: "password123" }
+  test "POST /sessions verifies a valid code and mints a JWT" do
+    code = login_codes(:active)
+    json_post "/api/v1/sessions", user: { email: code.user.email, code: code.code }
     assert_response :ok
     assert_schema_conform(200)
     assert response.headers["Authorization"].to_s.start_with?("Bearer ")
+    assert code.reload.consumed?
   end
 
-  test "login returns 401 on invalid credentials" do
-    json_post "/api/v1/sessions", user: { email: "user@example.com", password: "wrong" }
+  test "POST /sessions rejects an expired code" do
+    code = login_codes(:expired)
+    json_post "/api/v1/sessions", user: { email: code.user.email, code: code.code }
     assert_response :unauthorized
     assert_schema_conform(401)
-    body = JSON.parse(response.body)
-    assert_equal "Invalid credentials", body.dig("errors", 0, "title")
   end
 
-  test "login returns 401 when user does not exist" do
-    json_post "/api/v1/sessions", user: { email: "nobody@example.com", password: "password123" }
+  test "POST /sessions rejects an already-consumed code" do
+    code = login_codes(:consumed)
+    json_post "/api/v1/sessions", user: { email: code.user.email, code: code.code }
+    assert_response :unauthorized
+  end
+
+  test "POST /sessions rejects an unknown email" do
+    json_post "/api/v1/sessions", user: { email: "ghost@example.com", code: "123456" }
     assert_response :unauthorized
   end
 
@@ -85,6 +97,8 @@ class AuthTest < ActionDispatch::IntegrationTest
 
   test "patch me surfaces validation errors" do
     token = login_as(users(:user))
+    json_patch "/api/v1/me", { user: { name: "" } }, { "Authorization" => token }
+    json_patch "/api/v1/me", { user: { name: "Updated" } }, { "Authorization" => token }
     # Force a validation failure on update by invalidating the email directly
     users(:user).update_column(:email, "")
     json_patch "/api/v1/me", { user: { name: "Another" } }, { "Authorization" => token }
@@ -103,7 +117,8 @@ class AuthTest < ActionDispatch::IntegrationTest
   private
 
   def login_as(user)
-    json_post "/api/v1/sessions", user: { email: user.email, password: "password123" }
+    code = LoginCode.issue!(user: user)
+    json_post "/api/v1/sessions", user: { email: user.email, code: code.code }
     response.headers["Authorization"]
   end
 end

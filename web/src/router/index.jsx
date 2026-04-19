@@ -7,10 +7,10 @@ import ProtectedRoute from '@/router/ProtectedRoute'
 
 export default function Router() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/app">
       <Routes>
         <Route element={<App />}>
-          <Route path={ROUTES.LOGIN} element={<Login />} />
+          <Route path={ROUTES.AUTH} element={<Login />} />
           <Route element={<ProtectedRoute />}>
             <Route index element={<Home />} />
             <Route path={ROUTES.ABOUT} element={<About />} />
