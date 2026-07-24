@@ -1,0 +1,24 @@
+version: "3"
+services:
+  directus:
+    image: directus/directus:11
+    restart: unless-stopped
+    ports:
+      - 8055:8055
+    volumes:
+      - ./directus/database:/directus/database
+      - ./directus/uploads:/directus/uploads
+      - ./directus/extensions:/directus/extensions
+      - ./directus/templates:/directus/templates
+    environment:
+      SECRET: "local-directus-secret-change-me"
+      ADMIN_EMAIL: "admin@grabbo.com"
+      ADMIN_PASSWORD: "admin123"
+      DB_CLIENT: "sqlite3"
+      DB_FILENAME: "/directus/database/data.db"
+      WEBSOCKETS_ENABLED: "true"
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: "*"
+      PUBLIC_URL: "http://localhost:8055"
+      # Make assets publicly accessible without auth
+      ASSETS_CONTENT_SECURITY_POLICY: ""

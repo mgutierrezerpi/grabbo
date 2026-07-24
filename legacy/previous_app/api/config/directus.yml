@@ -1,0 +1,17 @@
+default: &default
+  url: "<%= ENV.fetch('DIRECTUS_URL', 'http://localhost:8055') %>"
+  # Token is only required for write operations or when public read access
+  # is disabled. Leave blank when public permissions are configured.
+  token: "<%= ENV.fetch('DIRECTUS_TOKEN', '') %>"
+
+development:
+  <<: *default
+  url: "http://localhost:8055"
+
+test:
+  <<: *default
+  url: "http://directus.test"
+  token: "test-token"
+
+production:
+  <<: *default

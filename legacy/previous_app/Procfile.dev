@@ -1,0 +1,4 @@
+api:    cd api && bin/rails server -p 3000
+css:    cd api && bin/rails tailwindcss:watch
+admin:  cd api && npm run watch:css
+web:    cd web && npm run build -- --watch

@@ -1,0 +1,257 @@
+<% content_for :title, "Grabbo - Agentic ecommerce" %>
+
+<section class="min-h-screen bg-[#f7f4ec] text-[#171716]" data-controller="storefront">
+  <a href="#builder" class="block bg-[#171716] text-white">
+    <div class="mx-auto flex max-w-[1240px] items-center justify-center gap-4 px-4 py-2 text-[11px] leading-none">
+      <span class="rounded-sm bg-white px-1.5 py-1 font-semibold text-[#171716]">NEW</span>
+      <span class="truncate">Prompt Storefronts for agentic ecommerce</span>
+      <span class="hidden underline underline-offset-2 sm:inline">Try the builder</span>
+    </div>
+  </a>
+
+  <header class="mx-auto flex max-w-[1240px] items-center justify-between px-4 py-4 text-[12px] sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-2" aria-label="Grabbo home">
+      <span class="flex gap-0.5">
+        <span class="h-3 w-1 bg-[#171716]"></span>
+        <span class="h-3 w-1 bg-[#171716]"></span>
+        <span class="h-3 w-1 bg-[#171716]"></span>
+        <span class="h-3 w-1 bg-[#171716]"></span>
+      </span>
+      <span class="font-medium">Grabbo</span>
+    </a>
+
+    <nav class="hidden items-center gap-7 text-[#171716]/70 md:flex" aria-label="Primary">
+      <a href="#builder" class="hover:text-[#171716]">Builder</a>
+      <a href="#storefront" class="hover:text-[#171716]">Storefront</a>
+      <a href="#control" class="hover:text-[#171716]">Control</a>
+      <a href="mailto:hello@grabbo.app" class="hover:text-[#171716]">Request demo</a>
+    </nav>
+
+    <a href="#builder" class="md:hidden">Menu</a>
+  </header>
+
+  <main class="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+    <section class="grid gap-8 pt-14 pb-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end lg:pt-20">
+      <div class="reveal" data-reveal>
+        <h1 class="max-w-[11ch] text-[46px] font-medium leading-[0.92] tracking-[-0.01em] sm:text-[72px] lg:text-[92px]">
+          A new way to shop with agents
+        </h1>
+        <p class="mt-5 max-w-[42ch] text-[15px] leading-6 text-[#171716]/70 sm:text-[18px] sm:leading-7">
+          Prompt an agent and generate shoppable landing pages from enabled product categories.
+        </p>
+        <div class="mt-8 flex items-center gap-3">
+          <a class="rounded-sm bg-[#171716] px-4 py-2 text-[12px] text-white hover:opacity-75" href="#builder">
+            Build a page
+          </a>
+          <span class="text-[12px] text-[#171716]/50">Catalog-safe by default</span>
+        </div>
+      </div>
+
+      <div class="reveal rounded-lg bg-[#171716] p-2 shadow-[0_24px_80px_rgb(23_23_22_/_0.14)]" data-reveal>
+        <div class="rounded-md bg-[#fdfbf5] p-3">
+          <div class="mb-3 flex items-center justify-between border-b border-[#171716]/10 pb-2 text-[11px]">
+            <span>Generated campaign</span>
+            <span class="rounded-sm bg-[#171716] px-2 py-1 text-white">Live draft</span>
+          </div>
+          <div class="grid gap-3 md:grid-cols-[1fr_220px]">
+            <div class="rounded-md border border-[#171716]/10 bg-[#f7f4ec] p-4">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#171716]/45">Hero section</p>
+              <h2 class="mt-12 max-w-[10ch] text-[42px] font-medium leading-[0.95]">Weekend coffee ritual</h2>
+              <p class="mt-4 max-w-[30ch] text-[13px] leading-5 text-[#171716]/65">
+                A focused storefront assembled from Coffee, Home Goods, and enabled checkout products.
+              </p>
+            </div>
+            <div class="space-y-2">
+              <% @products.first(2).each do |product| %>
+                <div class="rounded-md border border-[#171716]/10 bg-white p-2">
+                  <div class="h-20 rounded-sm bg-[#ebe5d7] p-2">
+                    <div class="h-full rounded-sm border border-[#171716]/10 bg-white/65"></div>
+                  </div>
+                  <div class="mt-2 flex justify-between gap-3 text-[11px]">
+                    <span><%= product[:name] %></span>
+                    <span><%= product[:price] %></span>
+                  </div>
+                </div>
+              <% end %>
+              <div class="rounded-md bg-[#171716] p-3 text-[11px] text-white">
+                Cart: 2 items · checkout ready
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="builder" class="reveal grid gap-5 py-12 lg:grid-cols-[1.15fr_0.85fr]" data-reveal>
+      <div class="rounded-lg bg-[#171716] p-2 text-white">
+        <div class="grid gap-2 lg:grid-cols-[1fr_300px]">
+          <div class="rounded-md bg-[#fdfbf5] p-4 text-[#171716]">
+            <div class="mb-4 flex items-center justify-between text-[11px]">
+              <span>Agent prompt</span>
+              <span class="rounded-sm bg-[#171716] px-2 py-1 text-white">Draft</span>
+            </div>
+            <textarea
+              id="storefront_prompt"
+              class="min-h-36 w-full resize-none rounded-md border border-[#d9d3c5] bg-[#f7f4ec] p-4 text-[17px] leading-7 outline-none"
+              data-storefront-target="prompt"
+              data-action="input->storefront#update"
+            >Build a high-converting page for a weekend coffee ritual drop with a calm, premium tone.</textarea>
+
+            <div id="categories" class="mt-5">
+              <p class="mb-3 text-[10px] uppercase tracking-[0.16em] text-[#171716]/50">Enabled categories</p>
+              <div class="grid grid-cols-2 gap-2 md:grid-cols-3">
+                <% @categories.each_with_index do |category, index| %>
+                  <label class="flex cursor-pointer items-center gap-2 rounded-sm border border-[#d9d3c5] px-3 py-2 text-[12px] hover:border-[#171716]">
+                    <input
+                      type="checkbox"
+                      class="size-3 accent-[#171716]"
+                      value="<%= category %>"
+                      data-storefront-target="category"
+                      data-action="change->storefront#update"
+                      <%= "checked" if index < 3 %>
+                    >
+                    <span><%= category %></span>
+                  </label>
+                <% end %>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-md border border-white/10 p-4">
+            <div>
+              <p class="mb-3 text-[10px] uppercase tracking-[0.16em] text-white/45">Generated plan</p>
+              <p class="agent-caret text-[20px] leading-tight" data-storefront-target="plan">
+                Merchandising enabled categories into a focused campaign page.
+              </p>
+            </div>
+            <div class="mt-8 grid grid-cols-3 gap-2 text-[10px] text-[#171716]">
+              <div class="rounded-sm bg-white p-2">Copy</div>
+              <div class="rounded-sm bg-white p-2">Products</div>
+              <div class="rounded-sm bg-white p-2">Cart</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="rounded-lg border border-[#171716]/10 bg-[#fdfbf5] p-5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-[#171716]/45">Category permissions</p>
+        <h2 class="mt-3 text-[28px] font-medium leading-tight">Only enabled inventory can be merchandised.</h2>
+        <div class="mt-6 space-y-3 text-[13px]">
+          <div class="flex items-center justify-between border-b border-[#171716]/10 pb-3">
+            <span>Coffee</span><span class="text-[#171716]/50">enabled</span>
+          </div>
+          <div class="flex items-center justify-between border-b border-[#171716]/10 pb-3">
+            <span>Home Goods</span><span class="text-[#171716]/50">enabled</span>
+          </div>
+          <div class="flex items-center justify-between border-b border-[#171716]/10 pb-3">
+            <span>Skincare</span><span class="text-[#171716]/50">approval required</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="storefront" class="reveal py-12" data-reveal>
+      <div class="mb-6 grid gap-4 md:grid-cols-3">
+        <h2 class="text-[28px] font-medium leading-tight md:text-[36px]">Generated landing page</h2>
+        <p class="text-[14px] leading-6 text-[#171716]/65 md:col-start-3">
+          The output is a structured storefront, not a pile of generated images: hero, product logic, cart state, and checkout actions.
+        </p>
+      </div>
+
+      <div class="rounded-lg bg-[#171716] p-2">
+        <div class="rounded-md bg-[#fdfbf5] p-3">
+          <div class="grid gap-3 lg:grid-cols-[1fr_360px]">
+            <div class="rounded-md bg-[#f7f4ec] p-5">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#171716]/45">Published preview</p>
+              <h3 class="mt-10 max-w-[12ch] text-[48px] font-medium leading-[0.95]" data-storefront-target="headline">
+                Weekend coffee ritual drop
+              </h3>
+              <p class="mt-4 max-w-[40ch] text-[14px] leading-6 text-[#171716]/65" data-storefront-target="summary">
+                A premium shoppable page built from the selected categories and campaign brief.
+              </p>
+              <div class="mt-8 grid grid-cols-3 gap-2">
+                <% @products.each do |product| %>
+                  <div class="rounded-md border border-[#171716]/10 bg-white p-2">
+                    <div class="h-24 rounded-sm bg-[#ece6d8]"></div>
+                    <p class="mt-2 truncate text-[11px]"><%= product[:name] %></p>
+                    <p class="text-[11px] text-[#171716]/50"><%= product[:price] %></p>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <% @products.each do |product| %>
+                <article class="rounded-md border border-[#171716]/10 bg-white p-3 transition-transform duration-300 hover:-translate-y-1">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-[10px] uppercase tracking-[0.16em] text-[#171716]/40"><%= product[:category] %></p>
+                      <h3 class="mt-1 text-[15px] font-medium"><%= product[:name] %></h3>
+                    </div>
+                    <p class="text-[13px] font-medium"><%= product[:price] %></p>
+                  </div>
+                  <p class="mt-2 text-[12px] leading-5 text-[#171716]/60"><%= product[:description] %></p>
+                  <button class="mt-3 w-full rounded-sm bg-[#171716] px-3 py-2 text-[12px] text-white hover:opacity-75">
+                    Add to cart
+                  </button>
+                </article>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="control" class="reveal grid gap-6 py-12 md:grid-cols-[1fr_1.1fr]" data-reveal>
+      <div>
+        <h2 class="text-[28px] font-medium leading-tight md:text-[36px]">Built for generative commerce</h2>
+        <p class="mt-4 max-w-[44ch] text-[14px] leading-6 text-[#171716]/65">
+          Grabbo combines catalog data, category controls, and merchant prompts to create product pages for how people shop with agents.
+        </p>
+      </div>
+
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-md border border-[#171716]/10 bg-[#fdfbf5] p-4">
+          <h3 class="text-[14px] font-medium">Generate storefronts</h3>
+          <p class="mt-2 text-[12px] leading-5 text-[#171716]/60">Use product data, category rules, brand voice, and campaign context.</p>
+        </div>
+        <div class="rounded-md border border-[#171716]/10 bg-[#fdfbf5] p-4">
+          <h3 class="text-[14px] font-medium">Understand intent</h3>
+          <p class="mt-2 text-[12px] leading-5 text-[#171716]/60">Learn from prompts, selected products, and shopping behavior.</p>
+        </div>
+        <div class="rounded-md border border-[#171716]/10 bg-[#fdfbf5] p-4">
+          <h3 class="text-[14px] font-medium">Automate with control</h3>
+          <p class="mt-2 text-[12px] leading-5 text-[#171716]/60">Move fast without opening every category to the agent.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-10 border-t border-[#171716]/10 py-10 text-[12px]">
+      <div class="mb-8 rounded-md border border-[#171716]/10 bg-transparent p-4">
+        <span class="flex gap-0.5">
+          <span class="h-4 w-1 bg-[#171716]"></span>
+          <span class="h-4 w-1 bg-[#171716]"></span>
+          <span class="h-4 w-1 bg-[#171716]"></span>
+          <span class="h-4 w-1 bg-[#171716]"></span>
+        </span>
+      </div>
+      <div class="grid gap-8 md:grid-cols-3">
+        <div>
+          <p>Grabbo</p>
+          <p class="mt-1 text-[#171716]/55">Agentic Ecommerce</p>
+        </div>
+        <div class="space-y-2">
+          <a href="mailto:hello@grabbo.app" class="block hover:opacity-60">Get in touch</a>
+          <a href="#builder" class="block hover:opacity-60">Work with us</a>
+          <a href="#storefront" class="block hover:opacity-60">View the builder</a>
+        </div>
+        <div class="md:text-right">
+          <a href="#" class="hover:opacity-60">Back to top</a>
+        </div>
+      </div>
+      <div class="mt-10 flex justify-between border-t border-[#171716]/10 pt-5 text-[#171716]/45">
+        <span>Grabbo 2026</span>
+        <span>Terms of use&nbsp;&nbsp;&nbsp; Privacy Policy</span>
+      </div>
+    </footer>
+  </main>
+</section>

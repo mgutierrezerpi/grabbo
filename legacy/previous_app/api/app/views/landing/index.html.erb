@@ -1,0 +1,295 @@
+<%# Grabbo landing — Pret-style %>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="/" class="logo" aria-label="Grabbo">
+      <span class="logo__mark">
+        <%= render "icons", name: :logo_mark, size: 52 %>
+      </span>
+      <span class="logo__word">grabbo</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#menu">MENÚ <span class="caret" aria-hidden="true">▾</span></a>
+      <a href="#tiendas">ENCONTRAR TIENDA</a>
+      <div class="nav__group">
+        <button type="button" class="nav__group-btn" aria-haspopup="true" aria-expanded="false">
+          MÁS <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="nav__menu" role="menu">
+          <a href="#como-usar" role="menuitem">CÓMO FUNCIONA</a>
+          <a href="#suscripcion" role="menuitem">SUSCRIPCIÓN</a>
+          <a href="#app" role="menuitem">LA APP</a>
+          <a href="<%= blog_posts_path %>" role="menuitem">NOVEDADES</a>
+        </div>
+      </div>
+      <a href="/app/auth">ENTRAR</a>
+    </nav>
+  </div>
+</header>
+
+<%# ── Promo Banner (Pret-style coral with scattered pricing) ── %>
+<section class="promo-banner">
+  <div class="promo-banner__bg" aria-hidden="true">
+    <div class="promo-food promo-food--a" style="background-image:url('https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=300&q=80')"><span class="promo-food__tag">$1.99</span></div>
+    <div class="promo-food promo-food--b" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&q=80')"><span class="promo-food__tag">$2.49</span></div>
+    <div class="promo-food promo-food--c" style="background-image:url('https://images.unsplash.com/photo-1498804103079-a6351b050096?w=300&q=80')"><span class="promo-food__tag">$3.99</span></div>
+    <div class="promo-food promo-food--d" style="background-image:url('https://images.unsplash.com/photo-1525351484163-7529414344d8?w=300&q=80')"><span class="promo-food__tag">$2.99</span></div>
+    <div class="promo-food promo-food--e" style="background-image:url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefda?w=300&q=80')"><span class="promo-food__tag">$4.49</span></div>
+    <div class="promo-food promo-food--f" style="background-image:url('https://images.unsplash.com/photo-1553909489-cd47e3b4430f?w=300&q=80')"><span class="promo-food__tag">$3.49</span></div>
+    <div class="promo-food promo-food--g" style="background-image:url('https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=300&q=80')"><span class="promo-food__tag">$5.79</span></div>
+    <div class="promo-food promo-food--h" style="background-image:url('https://images.unsplash.com/photo-1504113882835-1a26c49bd5dd?w=300&q=80')"><span class="promo-food__tag">$1.49</span></div>
+  </div>
+
+  <div class="container promo-banner__content">
+    <span class="promo-banner__eyebrow">Precios del barrio, ahora</span>
+    <h1 class="promo-banner__title">Ahorra cada día<br>con Grabbo</h1>
+    <p class="promo-banner__sub">Suscríbete por $1 al mes y accede a precios con descuento en miles de tiendas.</p>
+    <a href="/app/auth?signup=1" class="btn btn--white">Empieza tu mes gratis</a>
+  </div>
+</section>
+
+<%# ── Announcement ("Did you hear?") ── %>
+<section class="announcement">
+  <div class="container">
+    <h2 class="announcement__title">¿Lo escuchaste? 2026<br>es el nuevo 2016.</h2>
+    <p class="announcement__body">Por tiempo limitado, disfruta de precios especiales en los favoritos de tu barrio.</p>
+    <a href="<%= blog_posts_path %>" class="btn btn--outline">Descubre más</a>
+  </div>
+</section>
+
+<%# ── Feedback — "We're all ears" ── %>
+<section class="feedback">
+  <div class="container feedback__grid">
+    <div class="feedback__visual">
+      <span class="feedback__ears" aria-hidden="true">👂</span>
+      <h2 class="feedback__title">Queremos<br>escucharte</h2>
+    </div>
+    <div class="feedback__copy">
+      <h3>¿Cómo podemos mejorar?</h3>
+      <p>Toma nuestra encuesta rápida y cuéntanos qué te gustaría ver en Grabbo. ¡Nos importa tu opinión!</p>
+      <a href="#" class="btn btn--outline">Cuéntanos</a>
+    </div>
+  </div>
+</section>
+
+<%# ── How it works (two-column, Pret-style) ── %>
+<section class="split" id="como-usar">
+  <div class="container split__grid">
+    <div class="split__text">
+      <h2>Pide desde Grabbo,<br>paga menos siempre</h2>
+      <p>Abre Grabbo, muestra tu QR en el mostrador y el precio con descuento se aplica al instante. Sin trámites, sin cupones.</p>
+      <a href="/app/auth?signup=1" class="btn btn--outline">Cómo funciona</a>
+    </div>
+    <div class="split__media">
+      <div class="split__img" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80')"></div>
+    </div>
+  </div>
+</section>
+
+<%# ── Membership card (Club Pret-style dark card) ── %>
+<section class="membership">
+  <div class="container">
+    <div class="membership__card">
+      <div class="membership__visual" aria-hidden="true">
+        <div class="membership__orb membership__orb--a" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&q=80')"></div>
+        <div class="membership__orb membership__orb--b" style="background-image:url('https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=300&q=80')"></div>
+        <div class="membership__orb membership__orb--c" style="background-image:url('https://images.unsplash.com/photo-1498804103079-a6351b050096?w=300&q=80')"></div>
+      </div>
+      <div class="membership__body">
+        <h2>Únete a<br>Club Grabbo</h2>
+        <p>Descuentos exclusivos, ofertas anticipadas y recompensas por cada visita. Tu membresía, tus reglas.</p>
+        <a href="/app/auth?signup=1" class="btn btn--light">Saber más</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# ── Drinks promo (two-column, image left) ── %>
+<section class="split split--reversed">
+  <div class="container split__grid">
+    <div class="split__media">
+      <div class="split__img" style="background-image:url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefda?w=800&q=80')"></div>
+    </div>
+    <div class="split__text">
+      <h2>Bebe &<br>ahorra</h2>
+      <p>Desde cafés artesanales hasta jugos naturales. Disfruta de 5 bebidas al día con precios especiales.</p>
+      <a href="#" class="btn btn--outline">Saber más</a>
+    </div>
+  </div>
+</section>
+
+<%# ── Combos (two-column, image right) ── %>
+<section class="split">
+  <div class="container split__grid">
+    <div class="split__text">
+      <h2>Elige tu combo<br>para almorzar</h2>
+      <p>Combina tu favorito del día: sandwich + bebida + snack. Menos planificación, más ahorro.</p>
+      <a href="#" class="btn btn--outline">Ver combos</a>
+    </div>
+    <div class="split__media">
+      <div class="split__img" style="background-image:url('https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800&q=80')"></div>
+    </div>
+  </div>
+</section>
+
+<%# ── Menu Grid (Pret diamond-pattern categories) ── %>
+<section class="menu-grid" id="menu">
+  <div class="container">
+    <h2 class="menu-grid__title">Nuestro menú</h2>
+    <div class="menu-grid__grid">
+      <a href="/app?categoria=coffee" class="menu-item">
+        <span class="menu-item__shape menu-item__shape--a"><%= render "icons", name: :coffee, size: 48 %></span>
+        <span class="menu-item__name">Cafés & Bebidas</span>
+      </a>
+      <a href="/app?categoria=bakery" class="menu-item">
+        <span class="menu-item__shape menu-item__shape--b"><%= render "icons", name: :croissant, size: 48 %></span>
+        <span class="menu-item__name">Panadería & Postres</span>
+      </a>
+      <a href="/app?categoria=sandwich" class="menu-item">
+        <span class="menu-item__shape menu-item__shape--c"><%= render "icons", name: :sandwich, size: 48 %></span>
+        <span class="menu-item__name">Sándwiches & Wraps</span>
+      </a>
+      <a href="/app?categoria=salad" class="menu-item">
+        <span class="menu-item__shape menu-item__shape--d"><%= render "icons", name: :salad, size: 48 %></span>
+        <span class="menu-item__name">Ensaladas & Bowls</span>
+      </a>
+      <a href="/app?categoria=soup" class="menu-item">
+        <span class="menu-item__shape menu-item__shape--e"><%= render "icons", name: :soup, size: 48 %></span>
+        <span class="menu-item__name">Sopas</span>
+      </a>
+      <a href="/app?categoria=snack" class="menu-item">
+        <span class="menu-item__shape menu-item__shape--f"><%= render "icons", name: :cookie, size: 48 %></span>
+        <span class="menu-item__name">Snacks & Dulces</span>
+      </a>
+      <a href="/app?categoria=yogurt" class="menu-item">
+        <span class="menu-item__shape menu-item__shape--g"><%= render "icons", name: :ice_cream, size: 48 %></span>
+        <span class="menu-item__name">Yogures & Postres</span>
+      </a>
+      <a href="/app?categoria=drink" class="menu-item">
+        <span class="menu-item__shape menu-item__shape--h"><%= render "icons", name: :bottle, size: 48 %></span>
+        <span class="menu-item__name">Bebidas embotelladas</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<%# ── News / Blog (keep existing, restyled) ── %>
+<section class="news" id="novedades">
+  <div class="container">
+    <h2 class="news__title">Novedades</h2>
+    <% if @posts.any? %>
+      <div class="news__grid">
+        <% @posts.each do |post| %>
+          <article class="news-card">
+            <a href="<%= blog_post_path(post) %>"
+               class="news-card__img news-card__img--<%= post.kind %><%= ' is-photo' if post.hero_image_url.present? %>"
+               aria-label="<%= post.title %>"
+               <% if post.hero_image_url.present? %>style="background-image: url('<%= post.hero_image_url %>');"<% end %>></a>
+            <h3 class="news-card__title">
+              <a href="<%= blog_post_path(post) %>"><%= post.title %></a>
+            </h3>
+            <div class="news-card__meta">
+              <span><%= render "icons", name: :calendar, size: 14 %> <%= post.meta_label.presence || l(post.published_at, format: :short) %></span>
+              <span><%= render "icons", name: :clock, size: 14 %> 3 min</span>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="news__empty">Pronto compartiremos las primeras novedades.</p>
+    <% end %>
+  </div>
+</section>
+
+<%# ── Foundation / Community (Pret blue section) ── %>
+<section class="foundation">
+  <div class="container foundation__grid">
+    <div class="foundation__text">
+      <h2>La Fundación<br>Grabbo</h2>
+      <p>Creada por nuestros fundadores para apoyar a las comunidades locales. Donamos comida no vendida y colaboramos con organizaciones que combaten el desperdicio alimentario.</p>
+      <a href="#" class="btn btn--light">Conoce más</a>
+    </div>
+    <div class="foundation__media">
+      <div class="foundation__img" style="background-image:url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80')"></div>
+    </div>
+  </div>
+</section>
+
+<%# ── Newsletter ── %>
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter__card">
+      <h2>Aprovecha Grabbo al máximo</h2>
+      <p>¿Quieres novedades exclusivas, ofertas y los últimos lanzamientos directo a tu correo? Deja tu email y trato hecho.</p>
+      <p class="newsletter__fine">
+        Conoce cómo cuidamos tus datos en nuestra <a href="/privacidad">Política de privacidad</a>.
+      </p>
+      <form action="/newsletter" method="post">
+        <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+        <input type="email" name="email" placeholder="Introduce tu email" required>
+        <button type="submit" class="btn btn--navy">Continuar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%# ── Footer ── %>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__feed">
+      <svg class="footer__arc" viewBox="0 0 900 200" aria-hidden="true">
+        <defs>
+          <path id="feed-arc" d="M 60 170 Q 450 -40 840 170"/>
+        </defs>
+        <text class="footer__arc-shadow">
+          <textPath href="#feed-arc" startOffset="50%" text-anchor="middle">SÍGUENOS</textPath>
+        </text>
+        <text class="footer__arc-text">
+          <textPath href="#feed-arc" startOffset="50%" text-anchor="middle">SÍGUENOS</textPath>
+        </text>
+      </svg>
+      <h2 class="sr-only">Síguenos en redes</h2>
+      <p class="footer__sub">ENCUENTRA A GRABBO</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook"><%= render "icons", name: :facebook, size: 22 %></a>
+        <a href="#" aria-label="Instagram"><%= render "icons", name: :instagram, size: 22 %></a>
+        <a href="#" aria-label="X"><%= render "icons", name: :x, size: 20 %></a>
+        <a href="#" aria-label="TikTok"><%= render "icons", name: :tiktok, size: 22 %></a>
+      </div>
+      <div class="footer__accent" aria-hidden="true">
+        <span class="footer__accent-mark">
+          <%= render "icons", name: :logo_mark, size: 64 %>
+        </span>
+        <span class="footer__accent-word">grabbo</span>
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      <ul>
+        <li><a href="/nosotros">SOBRE NOSOTROS</a></li>
+        <li><a href="/contacto">CONTÁCTANOS</a></li>
+        <li><a href="/privacidad">POLÍTICA DE PRIVACIDAD</a></li>
+      </ul>
+      <ul>
+        <li><a href="/cookies">POLÍTICA DE COOKIES</a></li>
+        <li><a href="/terminos">TÉRMINOS Y CONDICIONES</a></li>
+        <li><a href="/preferencias">PREFERENCIAS DE COOKIES</a></li>
+      </ul>
+      <ul>
+        <li><a href="/partners">ALÍA TU TIENDA</a></li>
+        <li><a href="/trabajos">TRABAJA CON NOSOTROS</a></li>
+        <li><a href="/corporate">CORPORATIVO</a></li>
+      </ul>
+      <ul>
+        <li><a href="/ayuda">PREGUNTAS FRECUENTES</a></li>
+        <li><a href="/centro-de-ayuda">CENTRO DE AYUDA</a></li>
+        <li><a href="/promociones">PROMOCIONES Y OFERTAS</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__copyright">
+      Copyright © 2026 – <%= Time.current.year %> Grabbo Inc.
+    </div>
+  </div>
+</footer>

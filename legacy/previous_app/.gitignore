@@ -1,0 +1,4 @@
+**/.DS_Store
+
+# Directus local CMS data (database, uploads, extensions)
+/directus/

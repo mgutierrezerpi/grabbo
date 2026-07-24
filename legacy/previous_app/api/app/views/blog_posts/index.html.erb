@@ -1,0 +1,45 @@
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="/" class="logo" aria-label="Grabbo">
+      <span class="logo__mark">
+        <%= render "landing/icons", name: :logo_mark, size: 52 %>
+      </span>
+      <span class="logo__word">grabbo</span>
+    </a>
+  </div>
+</header>
+
+<section class="blog-index">
+  <div class="container">
+    <div class="big-head">
+      <h2>
+        <span>Novedades</span>
+        <span class="hollow">desde Grabbo</span>
+      </h2>
+    </div>
+
+    <% if @posts.any? %>
+      <div class="news__grid">
+        <% @posts.each do |post| %>
+          <article class="news-card">
+            <a href="<%= blog_post_path(post) %>"
+               class="news-card__img news-card__img--<%= post.kind %><%= ' is-photo' if post.hero_image_url.present? %>"
+               aria-label="<%= post.title %>"
+               <% if post.hero_image_url.present? %>style="background-image: url('<%= post.hero_image_url %>');"<% end %>></a>
+            <h3 class="news-card__title">
+              <a href="<%= blog_post_path(post) %>"><%= post.title %></a>
+            </h3>
+            <% if post.excerpt.present? %>
+              <p class="news-card__excerpt"><%= post.excerpt %></p>
+            <% end %>
+            <div class="news-card__meta">
+              <span><%= render "landing/icons", name: :calendar, size: 14 %> <%= post.meta_label.presence || l(post.published_at, format: :short) %></span>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="news__empty">Aún no hay artículos publicados. Vuelve pronto.</p>
+    <% end %>
+  </div>
+</section>
