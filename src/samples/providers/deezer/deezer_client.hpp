@@ -1,0 +1,20 @@
+#pragma once
+
+#include <string>
+#include <vector>
+
+#include "common/result.hpp"
+#include "samples/audio_sample_resolver.hpp"
+#include "tracks/track_resolver.hpp"
+
+namespace musicdna {
+
+class DeezerClient final : public TrackResolver, public AudioSampleResolver {
+   public:
+    Result<std::vector<Track>> search(const std::string& query);
+    Result<Track> details(const Track& track);
+    Result<Track> resolve(const TrackQuery& query) override;
+    Result<AudioSample> resolve(const Track& track) override;
+};
+
+}  // namespace musicdna

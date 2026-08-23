@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+root_dir=${0%/*}/..
+cd "$root_dir"
+
+llvm_bin=
+if [ "$(uname)" = Darwin ]; then
+    llvm_bin=$(dirname "$(xcrun --find llvm-cov)")
+fi
+for candidate in "$(command -v llvm-cov 2>/dev/null || true)" /opt/homebrew/opt/llvm/bin/llvm-cov /usr/local/opt/llvm/bin/llvm-cov; do
+    if [ -n "$llvm_bin" ]; then break; fi
+    if [ -n "$candidate" ] && [ -x "$candidate" ]; then llvm_bin=${candidate%/llvm-cov}; break; fi
+done
+if [ -z "$llvm_bin" ] || [ ! -x "$llvm_bin/llvm-profdata" ]; then
+    echo "llvm-cov and llvm-profdata are required. Install them with: brew install llvm" >&2
+    exit 127
+fi
+
+cmake --preset coverage
+cmake --build --preset coverage
+rm -f build/coverage/*.profraw build/coverage/coverage.profdata
+LLVM_PROFILE_FILE="$PWD/build/coverage/%m.profraw" ctest --preset coverage
+"$llvm_bin/llvm-profdata" merge --sparse build/coverage/*.profraw -o build/coverage/coverage.profdata
+"$llvm_bin/llvm-cov" report build/coverage/musicdna -instr-profile=build/coverage/coverage.profdata \
+    -ignore-filename-regex='(/tests/|/usr/|/Applications/)' -object=build/coverage/musicdna_tests

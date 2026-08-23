@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+root_dir=${0%/*}/..
+cd "$root_dir"
+
+cmake --preset default
+cmake --build --preset default
+ctest --preset default
+
+exec ./build/musicdna "$@"

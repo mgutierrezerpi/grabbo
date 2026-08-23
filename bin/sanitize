@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+root_dir=${0%/*}/..
+cd "$root_dir"
+
+case ${1:-asan-ubsan} in
+    asan-ubsan|tsan)
+        cmake --preset "$1"
+        cmake --build --preset "$1"
+        ctest --preset "$1"
+        ;;
+    *)
+        echo "usage: bin/sanitize [asan-ubsan|tsan]" >&2
+        exit 2
+        ;;
+esac
