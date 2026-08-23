@@ -1,6 +1,0 @@
-user:
-  email: user@example.com
-  name: Test User
-  jti: <%= SecureRandom.uuid %>
-  created_at: <%= Time.current.to_fs(:db) %>
-  updated_at: <%= Time.current.to_fs(:db) %>

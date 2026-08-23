@@ -1,7 +1,0 @@
-/* HeroUI v3 quickstart: tailwindcss first, then @heroui/styles. Order matters. */
-@import 'tailwindcss';
-@import '@heroui/styles';
-
-@source "../../components/**/*.{js,jsx}";
-
-@import './theme.css';

@@ -1,5 +1,0 @@
-admin:
-  email: admin@example.com
-  encrypted_password: <%= Devise::Encryptor.digest(AdminUser, "password123") %>
-  created_at: <%= Time.current.to_fs(:db) %>
-  updated_at: <%= Time.current.to_fs(:db) %>

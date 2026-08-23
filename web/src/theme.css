@@ -1,5 +1,0 @@
-/* HeroUI v3 owns the color tokens (see [data-theme="dark"] and the :root
- * selector in @heroui/styles/dist/themes/default/variables.css plus the @theme
- * mappings in .../themes/shared/theme.css). The old react-template overrides
- * here were clobbering --color-accent so the brand blue looked wrong and
- * tailwind utilities like text-accent stopped tracking the theme. */
