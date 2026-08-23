@@ -3,9 +3,9 @@
 #include <string>
 #include <vector>
 
-#include "common/result.hpp"
-#include "samples/audio_sample_resolver.hpp"
-#include "tracks/track_resolver.hpp"
+#include "samples/domain/audio_sample_resolver.hpp"
+#include "shared/domain/result.hpp"
+#include "tracks/domain/track_resolver.hpp"
 
 namespace musicdna {
 

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "analysis/track_dna.hpp"
-#include "audio/pcm_audio.hpp"
-#include "common/result.hpp"
+#include "analysis/domain/track_dna.hpp"
+#include "audio/domain/pcm_audio.hpp"
+#include "shared/domain/result.hpp"
 
 namespace musicdna {
 

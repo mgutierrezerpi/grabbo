@@ -1,6 +1,6 @@
 #pragma once
 
-#include "analysis/track_analyzer.hpp"
+#include "analysis/domain/track_analyzer.hpp"
 
 namespace musicdna {
 

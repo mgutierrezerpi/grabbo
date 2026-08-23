@@ -35,20 +35,42 @@ endif()
 
 find_package(CURL REQUIRED)
 
-add_library(musicdna_core
-  src/application/analyze_track/analyze_track_handler.cpp
-  src/analysis/native_track_analyzer.cpp
-  src/audio/ffmpeg_audio_decoder.cpp
-  src/cache/filesystem_track_dna_cache.cpp
-  src/output/json_formatter.cpp
-  src/samples/providers/deezer/deezer_client.cpp
-  src/samples/providers/deezer/deezer_sample_resolver.cpp
+add_library(musicdna_analysis
+  src/analysis/infrastructure/native_track_analyzer.cpp
 )
-target_include_directories(musicdna_core PUBLIC src)
-target_link_libraries(musicdna_core PRIVATE CURL::libcurl)
+target_include_directories(musicdna_analysis PUBLIC src)
 
-add_executable(musicdna src/main.cpp)
-target_link_libraries(musicdna PRIVATE musicdna_core)
+add_library(musicdna_audio
+  src/audio/infrastructure/ffmpeg_audio_decoder.cpp
+)
+target_include_directories(musicdna_audio PUBLIC src)
+
+add_library(musicdna_cache
+  src/cache/infrastructure/filesystem_track_dna_cache.cpp
+)
+target_include_directories(musicdna_cache PUBLIC src)
+
+add_library(musicdna_catalog
+  src/catalog/infrastructure/deezer/deezer_client.cpp
+  src/samples/infrastructure/deezer/deezer_sample_resolver.cpp
+)
+target_include_directories(musicdna_catalog PUBLIC src)
+target_link_libraries(musicdna_catalog PUBLIC CURL::libcurl)
+
+add_library(musicdna_boundary_json
+  src/boundary/json/json_formatter.cpp
+)
+target_include_directories(musicdna_boundary_json PUBLIC src)
+
+add_library(musicdna_track_analysis
+  src/track_analysis/application/analyze_track_handler.cpp
+)
+target_include_directories(musicdna_track_analysis PUBLIC src)
+target_link_libraries(musicdna_track_analysis
+  PUBLIC musicdna_analysis musicdna_audio musicdna_cache musicdna_catalog musicdna_boundary_json)
+
+add_executable(musicdna src/boundary/console/main.cpp)
+target_link_libraries(musicdna PRIVATE musicdna_track_analysis musicdna_boundary_json)
 
 file(GLOB_RECURSE MUSICDNA_CPP_FILES CONFIGURE_DEPENDS
   "${CMAKE_SOURCE_DIR}/src/*.cpp"
@@ -103,6 +125,6 @@ endif()
 include(CTest)
 if(BUILD_TESTING)
   add_executable(musicdna_tests tests/native_analyzer_tests.cpp)
-  target_link_libraries(musicdna_tests PRIVATE musicdna_core)
+  target_link_libraries(musicdna_tests PRIVATE musicdna_analysis)
   add_test(NAME native_analyzer COMMAND musicdna_tests)
 endif()

@@ -2,7 +2,7 @@
 
 #include <string>
 
-#include "common/result.hpp"
+#include "shared/domain/result.hpp"
 
 namespace musicdna {
 

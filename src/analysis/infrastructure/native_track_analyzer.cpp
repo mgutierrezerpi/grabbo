@@ -1,4 +1,4 @@
-#include "analysis/native_track_analyzer.hpp"
+#include "analysis/infrastructure/native_track_analyzer.hpp"
 
 #include <algorithm>
 #include <array>

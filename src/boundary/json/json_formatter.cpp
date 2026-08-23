@@ -1,4 +1,4 @@
-#include "output/json_formatter.hpp"
+#include "boundary/json/json_formatter.hpp"
 
 #include <iomanip>
 #include <sstream>

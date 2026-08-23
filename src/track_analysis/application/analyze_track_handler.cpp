@@ -1,4 +1,4 @@
-#include "application/analyze_track/analyze_track_handler.hpp"
+#include "track_analysis/application/analyze_track_handler.hpp"
 
 #include <curl/curl.h>
 
@@ -8,11 +8,11 @@
 #include <fstream>
 #include <iostream>
 
-#include "analysis/native_track_analyzer.hpp"
-#include "audio/ffmpeg_audio_decoder.hpp"
-#include "cache/filesystem_track_dna_cache.hpp"
-#include "output/json_formatter.hpp"
-#include "samples/providers/deezer/deezer_client.hpp"
+#include "analysis/infrastructure/native_track_analyzer.hpp"
+#include "audio/infrastructure/ffmpeg_audio_decoder.hpp"
+#include "boundary/json/json_formatter.hpp"
+#include "cache/infrastructure/filesystem_track_dna_cache.hpp"
+#include "catalog/infrastructure/deezer/deezer_client.hpp"
 
 namespace musicdna {
 namespace {

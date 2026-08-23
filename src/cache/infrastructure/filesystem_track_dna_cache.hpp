@@ -2,7 +2,7 @@
 
 #include <filesystem>
 
-#include "cache/track_dna_cache.hpp"
+#include "cache/domain/track_dna_cache.hpp"
 
 namespace musicdna {
 

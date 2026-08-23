@@ -3,8 +3,8 @@
 #include <string>
 #include <vector>
 
-#include "application/analyze_track/analyze_track_handler.hpp"
-#include "output/json_formatter.hpp"
+#include "boundary/json/json_formatter.hpp"
+#include "track_analysis/application/analyze_track_handler.hpp"
 
 namespace {
 void usage() {

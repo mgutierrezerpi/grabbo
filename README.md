@@ -23,6 +23,23 @@ cmake --build build
 
 `console` keeps a prompt open for repeated song requests. Enter a title or artist, choose one of the returned recordings, then type `exit` (or press Ctrl-D) when finished.
 
+## Architecture
+
+The source tree is capability-first. Each capability owns its own layers rather than being split into one global framework layer:
+
+```text
+src/
+├── analysis/       domain + infrastructure (Track DNA and native DSP)
+├── audio/          domain + infrastructure (PCM contract and FFmpeg decoder)
+├── cache/          domain + infrastructure (cache contract and filesystem adapter)
+├── tracks/         domain (track identity and resolution contract)
+├── samples/        domain + infrastructure (preview contract and adapter alias)
+├── catalog/        infrastructure (Deezer catalog adapter)
+├── track_analysis/ application (the analyze-track use case)
+├── boundary/       console CLI and JSON presentation
+└── shared/         cross-capability domain primitives
+```
+
 Results are cached in `$XDG_CACHE_HOME/musicdna` (or `~/.cache/musicdna`). Use `--no-cache` to force a fresh analysis. Preview audio is held only in a temporary file and is deleted after decoding.
 
 ## Current metric notes

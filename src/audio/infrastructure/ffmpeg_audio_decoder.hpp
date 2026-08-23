@@ -1,6 +1,6 @@
 #pragma once
 
-#include "audio/audio_decoder.hpp"
+#include "audio/domain/audio_decoder.hpp"
 
 namespace musicdna {
 

@@ -1,4 +1,4 @@
-#include "audio/ffmpeg_audio_decoder.hpp"
+#include "audio/infrastructure/ffmpeg_audio_decoder.hpp"
 
 #include <chrono>
 #include <cstdlib>

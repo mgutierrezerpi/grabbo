@@ -3,8 +3,8 @@
 #include <filesystem>
 #include <string>
 
-#include "common/result.hpp"
-#include "tracks/track.hpp"
+#include "shared/domain/result.hpp"
+#include "tracks/domain/track.hpp"
 
 namespace musicdna {
 

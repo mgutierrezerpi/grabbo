@@ -1,4 +1,4 @@
-#include "samples/providers/deezer/deezer_client.hpp"
+#include "catalog/infrastructure/deezer/deezer_client.hpp"
 
 #include <curl/curl.h>
 
