@@ -3,6 +3,7 @@
 #include <curl/curl.h>
 
 #include <cctype>
+#include <algorithm>
 #include <chrono>
 #include <filesystem>
 #include <fstream>
@@ -13,6 +14,7 @@
 #include "boundary/json/json_formatter.hpp"
 #include "cache/infrastructure/filesystem_track_dna_cache.hpp"
 #include "catalog/infrastructure/deezer/deezer_client.hpp"
+#include "samples/infrastructure/apple/apple_preview_resolver.hpp"
 
 namespace musicdna {
 namespace {
@@ -109,7 +111,16 @@ Result<std::vector<Track>> AnalyzeTrackHandler::search_tracks(const std::string&
     if (trim(query).empty())
         return std::unexpected(Error{"InvalidQuery", "Provide a non-empty song title."});
     DeezerClient deezer;
-    return deezer.search(query);
+    const auto candidates = deezer.search(query);
+    if (!candidates) return std::unexpected(candidates.error());
+    std::vector<Track> previewable;
+    for (const auto& track : *candidates) {
+        if (deezer.resolve(track)) previewable.push_back(track);
+    }
+    if (previewable.empty())
+        return std::unexpected(Error{"SampleUnavailable",
+                                     "Deezer found matches, but none has an analyzable preview."});
+    return previewable;
 }
 
 Result<std::string> AnalyzeTrackHandler::analyze_track(const Track& track,
@@ -128,7 +139,11 @@ Result<std::string> AnalyzeTrackHandler::analyze_track(const Track& track,
         }
     }
     auto sample = deezer.resolve(selected);
-    if (!sample) return std::unexpected(sample.error());
+    if (!sample) {
+        ApplePreviewResolver apple;
+        sample = apple.resolve(selected);
+        if (!sample) return std::unexpected(sample.error());
+    }
     log(options, "downloading preview");
     auto file = download_preview(*sample);
     if (!file) return std::unexpected(file.error());

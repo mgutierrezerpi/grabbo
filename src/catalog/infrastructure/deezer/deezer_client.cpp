@@ -149,6 +149,22 @@ Result<std::vector<Track>> DeezerClient::search(const std::string& query) {
     curl_global_init(CURL_GLOBAL_DEFAULT);
     auto response = get("https://api.deezer.com/search?q=" + url_encode(query) + "&limit=10");
     if (!response) return std::unexpected(response.error());
+    if (query.find(" - ") == std::string::npos) {
+        if (const auto artists =
+                get("https://api.deezer.com/search/artist?q=" + url_encode(query) + "&limit=1");
+            artists) {
+            const std::regex artist_pattern(
+                R"deezer(\{\s*"id"\s*:\s*([0-9]+)[\s\S]*?"name"\s*:\s*"([^"]*)")deezer");
+            std::smatch artist;
+            if (std::regex_search(*artists, artist, artist_pattern) &&
+                normalize(artist[2].str()) == normalize(query)) {
+                if (const auto top =
+                        get("https://api.deezer.com/artist/" + artist[1].str() + "/top?limit=10");
+                    top && top->find("\"data\":[]") == std::string::npos)
+                    response = top;
+            }
+        }
+    }
     const std::regex item_pattern(
         R"deezer(\{\s*"id"\s*:\s*([0-9]+)[\s\S]*?"title"\s*:\s*"([^"]*)"[\s\S]*?"duration"\s*:\s*([0-9]+)[\s\S]*?"artist"\s*:\s*\{[\s\S]*?"name"\s*:\s*"([^"]*)"[\s\S]*?\})deezer");
     std::sregex_iterator current(response->begin(), response->end(), item_pattern), end;
@@ -162,6 +178,41 @@ Result<std::vector<Track>> DeezerClient::search(const std::string& query) {
     }
     if (tracks.empty())
         return std::unexpected(Error{"TrackNotFound", "Deezer found no matching recordings."});
+    const auto normalized_query = normalize(query);
+    std::stable_sort(tracks.begin(), tracks.end(), [&](const Track& left, const Track& right) {
+        const auto relevance = [&](const Track& track) {
+            const auto artist = normalize(track.artist);
+            const auto title = normalize(track.title);
+            if (artist == normalized_query) return 3;
+            if (artist.find(normalized_query) != std::string::npos) return 2;
+            if (title.find(normalized_query) != std::string::npos) return 1;
+            return 0;
+        };
+        return relevance(left) > relevance(right);
+    });
+    return tracks;
+}
+
+Result<std::vector<Track>> DeezerClient::chart_tracks(int limit) {
+    curl_global_init(CURL_GLOBAL_DEFAULT);
+    const int bounded_limit = std::clamp(limit, 1, 100);
+    auto response =
+        get("https://api.deezer.com/chart/0/tracks?limit=" + std::to_string(bounded_limit));
+    if (!response) return std::unexpected(response.error());
+    const std::regex item_pattern(
+        R"deezer(\{\s*"id"\s*:\s*([0-9]+)[\s\S]*?"title"\s*:\s*"([^"]*)"[\s\S]*?"duration"\s*:\s*([0-9]+)[\s\S]*?"artist"\s*:\s*\{[\s\S]*?"name"\s*:\s*"([^"]*)"[\s\S]*?\})deezer");
+    std::sregex_iterator current(response->begin(), response->end(), item_pattern), end;
+    std::vector<Track> tracks;
+    for (; current != end; ++current) {
+        const auto& item = *current;
+        tracks.push_back(Track{.title = item[2].str(),
+                               .artist = item[4].str(),
+                               .provider_track_id = item[1].str(),
+                               .duration_ms = std::stoll(item[3].str()) * 1000});
+    }
+    if (tracks.empty())
+        return std::unexpected(
+            Error{"RecommendationSourceEmpty", "Deezer returned no chart tracks."});
     return tracks;
 }
 

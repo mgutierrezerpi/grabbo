@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+profile_path="${1:-taste-profile.json}"
+vector_limit="${TASTE_SEED_LIMIT:-100}"
+
+if [[ ! -f "$profile_path" ]]; then
+  echo "Taste profile not found: $profile_path" >&2
+  echo "Run: keibi run grabbo -- bin/dev spotify import" >&2
+  exit 1
+fi
+
+exec bin/dev taste build --profile "$profile_path" --database taste.db --limit "$vector_limit"

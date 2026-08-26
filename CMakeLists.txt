@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(musicdna VERSION 0.1.0 LANGUAGES CXX)
+project(musicdna VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -34,6 +34,19 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
 endif()
 
 find_package(CURL REQUIRED)
+find_package(SQLite3 REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(JSONC REQUIRED IMPORTED_TARGET json-c)
+
+include(FetchContent)
+FetchContent_Declare(sqlite_vec
+  URL https://github.com/asg017/sqlite-vec/releases/download/v0.1.9/sqlite-vec-0.1.9-amalgamation.tar.gz
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+FetchContent_MakeAvailable(sqlite_vec)
+add_library(musicdna_sqlite_vec STATIC ${sqlite_vec_SOURCE_DIR}/sqlite-vec.c)
+target_include_directories(musicdna_sqlite_vec PUBLIC ${sqlite_vec_SOURCE_DIR})
+target_link_libraries(musicdna_sqlite_vec PUBLIC SQLite3::SQLite3)
+target_compile_options(musicdna_sqlite_vec PRIVATE -w)
 
 add_library(musicdna_analysis
   src/analysis/infrastructure/native_track_analyzer.cpp
@@ -53,14 +66,39 @@ target_include_directories(musicdna_cache PUBLIC src)
 add_library(musicdna_catalog
   src/catalog/infrastructure/deezer/deezer_client.cpp
   src/samples/infrastructure/deezer/deezer_sample_resolver.cpp
+  src/samples/infrastructure/apple/apple_preview_resolver.cpp
 )
 target_include_directories(musicdna_catalog PUBLIC src)
-target_link_libraries(musicdna_catalog PUBLIC CURL::libcurl)
+target_link_libraries(musicdna_catalog PUBLIC CURL::libcurl PkgConfig::JSONC)
 
 add_library(musicdna_boundary_json
   src/boundary/json/json_formatter.cpp
+  src/boundary/json/taste_profile_formatter.cpp
 )
 target_include_directories(musicdna_boundary_json PUBLIC src)
+
+add_library(musicdna_spotify
+  src/spotify/infrastructure/spotify/spotify_client.cpp
+)
+target_include_directories(musicdna_spotify PUBLIC src)
+target_link_libraries(musicdna_spotify PUBLIC CURL::libcurl PkgConfig::JSONC)
+
+add_library(musicdna_taste_profile
+  src/taste_profile/application/build_taste_profile.cpp
+)
+target_include_directories(musicdna_taste_profile PUBLIC src)
+
+add_library(musicdna_taste_index
+  src/taste/application/taste_index.cpp
+)
+target_include_directories(musicdna_taste_index PUBLIC src)
+target_link_libraries(musicdna_taste_index PUBLIC musicdna_track_analysis musicdna_sqlite_vec SQLite3::SQLite3 PkgConfig::JSONC)
+
+add_library(musicdna_recommendation
+  src/recommendation/application/recommend_tracks.cpp
+)
+target_include_directories(musicdna_recommendation PUBLIC src)
+target_link_libraries(musicdna_recommendation PUBLIC musicdna_catalog musicdna_taste_index musicdna_track_analysis PkgConfig::JSONC)
 
 add_library(musicdna_track_analysis
   src/track_analysis/application/analyze_track_handler.cpp
@@ -70,7 +108,7 @@ target_link_libraries(musicdna_track_analysis
   PUBLIC musicdna_analysis musicdna_audio musicdna_cache musicdna_catalog musicdna_boundary_json)
 
 add_executable(musicdna src/boundary/console/main.cpp)
-target_link_libraries(musicdna PRIVATE musicdna_track_analysis musicdna_boundary_json)
+target_link_libraries(musicdna PRIVATE musicdna_track_analysis musicdna_boundary_json musicdna_spotify musicdna_taste_profile musicdna_taste_index musicdna_recommendation)
 
 file(GLOB_RECURSE MUSICDNA_CPP_FILES CONFIGURE_DEPENDS
   "${CMAKE_SOURCE_DIR}/src/*.cpp"
